@@ -1,0 +1,37 @@
+services:
+  php-apache:
+    container_name:  php-apache
+    image: my-custom-php-apache 
+    build:
+      context: .
+      dockerfile: dockerfile
+    depends_on:
+      - db
+    volumes: 
+      - ./php/src:/var/www/html/
+    ports:
+      - 8000:80
+  db:
+    container_name: db
+    image: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: che670520
+      MYSQL_DATABASE: mydb
+      MYSQL_USER: che0520
+      MYSQL_PASSWORD: che670520
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - 9906:3306
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+    ports:
+      - 8080:80
+volumes:
+  mysql_data:
